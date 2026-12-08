@@ -6,13 +6,14 @@ import json
 import os
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=["http://127.0.0.1:5500"])
 
 # JSON file used to store course data
 DATA_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "courses.json"
 )
+
 
 # Allowed course statuses
 VALID_STATUSES = [
